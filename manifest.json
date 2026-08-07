@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "英语单词收集助手",
+  "version": "1.0.0",
+  "description": "选中网页上的英文单词，右键一键翻译并保存到今日单词本，支持发音、CSV导出与记忆卡复习",
+  "permissions": ["contextMenus", "storage", "notifications", "scripting", "activeTab", "unlimitedStorage"],
+  "host_permissions": ["https://dict.youdao.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "今日单词本",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

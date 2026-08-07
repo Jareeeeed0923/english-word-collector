@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>今日单词本</title>
+</head>
+<body>
+  <header>
+    <h1>今日单词本</h1>
+    <div class="hint">网页上选中单词 → 右键 → 翻译所选单词 → 确认保存</div>
+  </header>
+
+  <nav class="datebar">
+    <button id="prevDay" class="icon-btn" title="前一天">◀</button>
+    <span id="dateLabel" class="date-label"></span>
+    <button id="nextDay" class="icon-btn" title="后一天">▶</button>
+    <button id="todayBtn" class="small-btn">今日</button>
+  </nav>
+
+  <nav class="tabs">
+    <button id="tabList" class="tab active">单词列表</button>
+    <button id="tabFlash" class="tab">记忆卡复习</button>
+  </nav>
+
+  <main>
+    <section id="listSection">
+      <div id="countInfo" class="count-info"></div>
+      <button id="exportBtn" class="small-btn primary">导出 CSV</button>
+      <ul id="wordList" class="word-list"></ul>
+      <div id="listEmpty" class="empty hidden">
+        该日期还没有单词。<br />在网页中选中单词后右键保存吧。
+      </div>
+    </section>
+
+    <section id="flashSection" class="hidden">
+      <div class="flash-controls">
+        <button id="modeWord" class="tab active">看词忆义</button>
+        <button id="modeMeaning" class="tab">看义忆词</button>
+      </div>
+      <div id="flashProgress" class="count-info"></div>
+      <div id="flashCard" class="flash-card">
+        <div class="flash-inner">
+          <div class="flash-face front"></div>
+          <div class="flash-face back"></div>
+        </div>
+      </div>
+      <div class="flash-hint">点击卡片翻面，查看答案</div>
+      <div class="flash-actions">
+        <button id="flashPrev" class="small-btn">上一个</button>
+        <button id="flashNext" class="small-btn primary">下一个</button>
+        <button id="flashRestart" class="small-btn hidden">重新开始</button>
+      </div>
+      <div id="flashEmpty" class="empty hidden">
+        该日期没有单词，先保存几个吧。
+      </div>
+    </section>
+  </main>
+
+  <footer class="settings">
+    <label class="voice-row">
+      词典
+      <select id="dictSelect">
+        <option value="auto">智能（在线有道优先，断网自动回退本地）</option>
+        <option value="online">仅在线（有道，需网络）</option>
+        <option value="local">仅本地离线词库</option>
+      </select>
+    </label>
+    <label>
+      <input type="checkbox" id="onlineToggle" checked />
+      使用有道在线词典（关闭后只查本地词库）
+    </label>
+    <label class="voice-row">
+      发音声音
+      <select id="voiceSelect"></select>
+    </label>
+    <span class="dict-info">内置 77 万词条离线词库,断网也能翻译</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
